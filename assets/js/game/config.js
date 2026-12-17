@@ -22,8 +22,8 @@ export const GAME = {
   },
 
   firestore: false,
-  apiUrl: 'https://brix-api.vercel.app/api/game',
-  origins: ['https://brix-api.vercel.app'],
+  apiUrl: 'https://brix-lac.vercel.app/api/game',
+  origins: ['https://brix-lac.vercel.app'],
 
   csp: { play: null },
 
