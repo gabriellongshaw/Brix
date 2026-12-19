@@ -7,6 +7,7 @@ import { countTo, hideEl, showEl } from '../core/motion.js';
 import { initAudio, audio } from '../core/audio.js';
 import { getBest, saveBest } from '../core/storage.js';
 import { profile } from '../core/profile.js';
+import { coinsFor } from '../game/quests.js';
 import { controls, createInput, initGamepadNav } from '../core/controls.js';
 
 const $ = id => document.getElementById(id);
@@ -48,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
     best: getBest(),
     onScore(score) {
       scoreEl.textContent = score;
-      if (score > 0 && game.state === 'playing') showCoins(score);
+      if (score > 0 && game.state === 'playing') showCoins(coinsFor(score));
       if (score > 0) {
         scoreEl.classList.remove('bump');
         void scoreEl.offsetWidth;
@@ -65,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     onOver(result) {
       if (result.isBest) saveBest(result.best);
-      const earned = profile.recordRun({ score: result.score, bricks: result.bricks, levels: result.levels }) ? result.score : 0;
+      const earned = profile.recordRun({ score: result.score, bricks: result.bricks, levels: result.levels }) ? coinsFor(result.score) : 0;
       bestEl.textContent = `Best ${result.best}`;
       audio.duck(0.2);
       $('over-score').textContent = result.score;

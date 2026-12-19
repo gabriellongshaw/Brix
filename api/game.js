@@ -2,6 +2,7 @@ import { FieldValue } from 'firebase-admin/firestore';
 import { GAME } from '../assets/js/game/config.js';
 import { DEFAULT_EQUIPPED, DEFAULT_OWNED, findItem, kindOf } from '../assets/js/core/cosmetics.js';
 import { weekKey } from '../assets/js/core/quests.js';
+import { coinsFor } from '../assets/js/game/quests.js';
 import { cleanPrivacy, defaultPrivacy } from '../assets/js/core/privacy.js';
 import { allQuests, applyRun, cleanQuests, freshQuests, isClaimed, markClaimed, progressOf } from '../assets/js/core/quests.js';
 import { USERNAME, cleanDisplayName, createSocial, pickPhoto, profileFixups, validPhoto } from '../server/social.js';
@@ -217,13 +218,13 @@ export function createApi({ db, verify, secret, now = () => Date.now(), adminEma
         const quests = applyRun(profile.quests, run, new Date(now()));
         const next = {
           ...profile,
-          coins: profile.coins + run.score,
+          coins: profile.coins + coinsFor(run.score),
           runs: profile.runs + 1,
           best: Math.max(profile.best, run.score),
           weekBest: { week, score: Math.max(weekNow, run.score) },
           quests
         };
-        tx.update(profileRef(user.uid), { coins: next.coins, runs: next.runs, best: next.best, weekBest: next.weekBest, quests, ...base, lastCoins: run.score });
+        tx.update(profileRef(user.uid), { coins: next.coins, runs: next.runs, best: next.best, weekBest: next.weekBest, quests, ...base, lastCoins: coinsFor(run.score) });
         return { profile: next, rejected: null };
       });
       if ((!out.rejected || out.again) && !(await publish(user, out.profile))) throw new Fail(503, 'board');
