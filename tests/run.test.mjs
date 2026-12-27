@@ -9,7 +9,7 @@ test('a run needs a score, bricks and levels', () => {
 });
 
 test('a fair run passes', () => {
-  assert.equal(checkRun({ score: 120, bricks: 70, levels: 1 }, 90), null);
+  assert.equal(checkRun({ score: 1200, bricks: 70, levels: 1 }, 90), null);
 });
 
 test('bricks faster than a ball can break them are refused', () => {
@@ -19,13 +19,13 @@ test('bricks faster than a ball can break them are refused', () => {
 });
 
 test('score must match what bricks can be worth', () => {
-  assert.equal(checkRun({ score: 5, bricks: 10, levels: 0 }, 30), 'score-low');
-  assert.equal(checkRun({ score: 40, bricks: 10, levels: 0 }, 30), 'score-high');
+  assert.equal(checkRun({ score: 50, bricks: 10, levels: 0 }, 30), 'score-low');
+  assert.equal(checkRun({ score: 400, bricks: 10, levels: 0 }, 30), 'score-high');
 });
 
 test('levels need enough bricks behind them', () => {
-  assert.equal(checkRun({ score: 60, bricks: 30, levels: 1 }, 60), 'levels');
-  assert.equal(checkRun({ score: 60, bricks: 48, levels: 1 }, 60), null);
+  assert.equal(checkRun({ score: 600, bricks: 30, levels: 1 }, 60), 'levels');
+  assert.equal(checkRun({ score: 600, bricks: 48, levels: 1 }, 60), null);
 });
 
 test('runs that are too short are refused', () => {
