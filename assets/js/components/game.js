@@ -224,7 +224,7 @@ export class Game {
 
   breakBrick(k) {
     this.bricksBroken++;
-    this.emitScore(this.score + k.max);
+    this.emitScore(this.score + k.max * 10);
     audio.sfx('brick');
     const colors = this.palette.bricks;
     const color = colors[k.row % colors.length];
