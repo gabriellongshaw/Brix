@@ -8,7 +8,7 @@ export const GAME = {
   manifestDescription: 'A fast brick breaker. Smash bricks, earn coins, shop for paddles, balls, bricks and boards, and climb the leaderboard.',
   keywords: 'Brix, brick breaker, breakout game, paddle and ball, web game, browser game, Gabriel Longshaw',
   tagline: "Bounce. Break. Repeat.",
-  siteUrl: 'https://www.gabriellongshaw.co.uk/projects/Brix/',
+  siteUrl: 'https://www.gabriellongshaw.co.uk/projects/brix/',
   preview: { width: 1200, height: 630, alt: 'Brix: a glowing ball bouncing off a paddle into rows of colourful bricks with a Play button' },
   orientation: null,
 
@@ -27,7 +27,7 @@ export const GAME = {
 
   csp: { play: null },
 
-  release: { repo: 'gabriellongshaw/Brix', tagPrefix: 'v' },
+  release: { repo: 'gabriellongshaw/brix', tagPrefix: 'v' },
 
   copy: {
     players: 'players',
